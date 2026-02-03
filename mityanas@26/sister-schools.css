@@ -1,0 +1,45 @@
+.sister-section{max-width:900px;margin:2rem auto;padding:1.5rem;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(31,41,55,0.04)}
+.sister-section h2{color:#1f2937;font-size:2rem;margin-bottom:.5rem;text-align:center}
+.sister-section p{color:#475569;text-align:center;margin-bottom:1rem}
+.sister-list{list-style:disc;margin:0 auto;max-width:700px;padding-left:1.25rem;color:#374151}
+.sister-list li{margin:0.5rem 0;padding:0.25rem 0}
+
+/* reuse header/motto styles */
+.site-header{background:#fff;padding:.75rem 0;text-align:center;border-bottom:1px solid #e9eef2}
+.motto{background:#f1f5f9;text-align:center;padding:.5rem 1rem}
+.motto-text{margin:0;font-weight:600;color:#2c3e50}
+
+/* Dropdown submenu under About */
+.nav-menu li { position: relative; }
+.nav-menu .submenu {
+	position: absolute;
+	left: 0;
+	top: calc(100% + 8px);
+	background: #fff;
+	border-radius: 6px;
+	box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+	min-width: 180px;
+	display: none;
+	padding: 0.5rem 0;
+	z-index: 150;
+}
+.nav-menu .submenu li { display:block; }
+.nav-menu .submenu a { display:block; padding:0.5rem 1rem; color:#2c3e50; }
+.nav-menu .submenu a:hover { background:#f1f5f9; color:#111827; }
+.nav-menu li.has-submenu:hover > .submenu, .nav-menu li.has-submenu:focus-within > .submenu { display:block; }
+
+@media (max-width:768px){ .nav-menu .submenu{position:static; box-shadow:none;padding-left:0} }
+
+/* Sister Schools submenu highlight and About chevron */
+.nav-menu li.has-submenu > a::after { content: " ▾"; margin-left:6px; font-weight:600; color:#2c3e50; }
+.nav-menu .submenu a[href="sister-schools.html"] {
+	background: linear-gradient(90deg,#fff7cc,#fff);
+	color: #b45309;
+	font-weight: 700;
+	border-left: 4px solid #f59e0b;
+	padding-left: 0.9rem;
+}
+.nav-menu .submenu a[href="sister-schools.html"]:hover {
+	background: #fff3e0;
+	color: #7c2d12;
+}

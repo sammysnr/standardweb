@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #2c3e50;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    color: #ecf0f1;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+    background-color: #3498db;
+    color: white;
+}
+
+.nav-menu a.active {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Dropdown submenu under About */
+.nav-menu li { position: relative; }
+.nav-menu .submenu {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(15,23,42,0.08);
+    min-width: 180px;
+    display: none;
+    padding: 0.5rem 0;
+    z-index: 150;
+}
+.nav-menu .submenu li { display:block; }
+.nav-menu .submenu a { display:block; padding:0.5rem 1rem; color:#2c3e50; }
+.nav-menu .submenu a:hover { background:#f1f5f9; color:#111827; }
+.nav-menu li.has-submenu:hover > .submenu, .nav-menu li.has-submenu:focus-within > .submenu { display:block; }
+
+@media (max-width:768px){ .nav-menu .submenu{position:static; box-shadow:none;padding-left:0} }
+
+/* Sister Schools submenu highlight and About chevron */
+.nav-menu li.has-submenu > a::after { content: " ▾"; margin-left:6px; font-weight:600; color:#ecf0f1; }
+.nav-menu .submenu a[href="sister-schools.html"] {
+    background: linear-gradient(90deg,#fff7cc,#fff);
+    color: #b45309;
+    font-weight: 700;
+    border-left: 4px solid #f59e0b;
+    padding-left: 0.9rem;
+}
+.nav-menu .submenu a[href="sister-schools.html"]:hover {
+    background: #fff3e0;
+    color: #7c2d12;
+}
+
+/* Staff Section */
+.staff-section {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+/* Center header and subtitle */
+.staff-section { text-align: center; }
+
+.staff-section h2 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.staff-section p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .staff-section h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Staff grid & avatar styles */
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 1.5rem auto 0;
+}
+.staff-card {
+    background: #fff;
+    padding: 1.25rem 1rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(31,41,55,0.06);
+    text-align: center;
+    transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    cursor: pointer;
+}
+.avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+}
+.staff-card h3 { margin: 0.25rem 0; font-size: 1.05rem; color:#1f2937; }
+.staff-card .role { font-size: 0.9rem; color:#4b5563; }
+
+@media (max-width:520px){ .avatar{width:64px;height:64px;font-size:1rem} }
+
+/* Hover / focus */
+.staff-card:hover,
+.staff-card:focus {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 12px 28px rgba(31,41,55,0.12);
+    background: linear-gradient(180deg,#ffffff,#fbfdff);
+}
+
+/* Role badge */
+.staff-card .role { display:block; margin-top:0.4rem; }
+
+/* Search control */
+.staff-controls { max-width:1200px; margin:1rem auto; display:flex; justify-content:flex-end; padding:0 1rem; }
+.staff-search { width:280px; max-width:100%; padding:0.6rem 0.9rem; border:1px solid #e6eef6; border-radius:999px; outline:none; box-shadow:none; transition:box-shadow .18s ease, border-color .18s ease; }
+.staff-search:focus { border-color:#667eea; box-shadow:0 6px 18px rgba(102,126,234,0.12); }
+
+/* Modal */
+.modal { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:2000; padding:1rem; }
+.modal.open { display:flex; }
+.modal-panel { background:#fff; width:100%; max-width:720px; border-radius:10px; padding:1.25rem; box-shadow:0 18px 50px rgba(15,23,42,0.25); position:relative; }
+.modal-close { position:absolute; right:12px; top:12px; background:transparent; border:none; font-size:1.1rem; cursor:pointer; color:#6b7280; }
+.modal-header { display:flex; gap:1rem; align-items:center; }
+.modal-avatar { width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:1.3rem; }
+.modal-title { font-size:1.25rem; color:#111827; margin:0; }
+.modal-role { color:#4b5563; margin-top:0.25rem; }
+.modal-body { margin-top:1rem; color:#374151; line-height:1.5; }
+
+@media (max-width:640px){ .modal-panel{padding:1rem} .modal-avatar{width:76px;height:76px} }
+
+
+/* Site header and motto */
+.site-header { background:#ffffff; padding:0.75rem 0; text-align:center; border-bottom:1px solid #e9eef2; }
+.site-header h1 { margin:0; font-size:1.1rem; color:#2c3e50; letter-spacing:0.6px; }
+.motto { background:#f1f5f9; text-align:center; padding:0.5rem 1rem; }
+.motto-text { margin:0; font-weight:600; color:#2c3e50; }
